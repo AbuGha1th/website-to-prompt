@@ -1,0 +1,8 @@
+{
+  "name": "website-to-prompt",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Claude Code skill: study a website and write a complete build prompt for an original one",
+  "license": "MIT",
+  "dependencies": { "playwright-core": "^1.66.0" }
+}
