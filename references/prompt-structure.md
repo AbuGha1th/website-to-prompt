@@ -1,16 +1,16 @@
 # The structure of every prompt
 
-Sections in this order. Leave out one that doesn't apply, and never leave a heading empty.
+Sections in this order. Leave out one that doesn't apply, and never leave a heading empty. Sections 5, 6, 9 and 10 carry the look, so give them the most room.
 
-1. **Title and source.** What to build in one line, the reference address, the date studied, and that brand, words, people, pictures and numbers are the user's own.
+1. **Title and source.** What to build in one line, the reference address, the date studied, that **structure, motion and materials follow the reference**, and that brand, words, people, pictures and numbers are the user's own.
 2. **Screenshots.** What each folder shows, and what the pictures get wrong (repeated scenes, areas that didn't load).
 3. **Before you build.** Read the project first. Up to five questions in one message, each with a suggested answer, the first being which pages. A short plan, then wait for yes. What not to copy. Never invent proof.
 4. **How the skills work.** The rules below.
 5. **The idea in one paragraph.** What the page feels like and what one thing it asks for.
-6. **The six choices.** Structure, colours, fonts, big moment, cursor, page change.
+6. **What makes it look expensive.** The 5 to 8 things from step 4, each with the screenshot that shows it and its values. Then the six choices: structure, colours, fonts, big moment, cursor, page change.
 7. **The build, step by step.** The table below, filled in for this website.
 8. **Technology.** The lightest that does the job.
-9. **Design system.** Colour table with uses and contrast, type table with desktop and phone sizes, spacing, corners, easing.
+9. **Design system.** Colour table with uses and contrast, type table with desktop and phone sizes, spacing, corners, easing, and the **materials**: surfaces, borders, every shadow layer, gradients, light, texture, artwork. As exact as the colours.
 10. **Special pieces.** Mechanism, values, phone version, reduced motion, and its skill line.
 11. **Home page, top to bottom**, then **the other pages**.
 12. **Motion rules.**
@@ -20,7 +20,7 @@ Sections in this order. Leave out one that doesn't apply, and never leave a head
 ## Rules to put in section 4
 
 > - Start each skill at its step, not all at the beginning. Too many at once pull the design apart.
-> - **This prompt wins.** If a skill disagrees with its colours, sizes, words or idea, follow the prompt.
+> - **This prompt wins.** If a skill disagrees with its colours, materials, sizes, words or idea, follow the prompt. No skill may strip out light, depth or artwork as "decoration".
 > - No skill may start a new interview or a new idea, or add a library that isn't listed here.
 > - If a skill is missing, say so in one line and carry on with the description in this prompt.
 > - Keep `skills-log.md`: skill, what it changed, where to see it. If it changed nothing, write "nothing, because".
@@ -36,8 +36,8 @@ Fill this in for the website. Drop a row that doesn't apply (no form, no form sk
 | Step | What happens | Skills | Take |
 |---|---|---|---|
 | 1. Direction | The feeling of each section, one big moment | `impeccable` (`shape`), `design-taste-frontend` | A point of view. The answers are already in this prompt |
-| 2. Variety | Check the page structure isn't the usual one | `nateherk-design:scroll-craft`, only `references/uniqueness.md` | One page structure and what it forbids. Skip its interview |
-| 3. Three first screens | Three truly different first views as real screenshots, desktop and phone | `impeccable` | **STOP 1: the user chooses** |
+| 2. The look | Put the reference's first view beside the plan and name what carries it | none | Every item from "What makes it look expensive" has a place on the page |
+| 3. Three first screens | Three first views in the same world as the reference, with real artwork, depth and one moving part. They differ in composition, not in richness. Real screenshots, desktop and phone | `impeccable`, plus the skills of the pieces that appear in the first view | Put each beside the reference's first view. Anything flatter or emptier goes back before the user sees it. **STOP 1: the user chooses** |
 | 4. Words | Every sentence, button, error and empty state | `landing-page-design`, `design:ux-copy` | Order of a visitor's questions. Skip invented reviews and urgency |
 | 5. Colour, type, spacing | Fixed once, for all pages | `vectorlab-ux-skills:colour-palette`, `vectorlab-ux-skills:typography`, `vectorlab-ux-skills:spacing` | The method. The values are in this prompt |
 | 6. Before code | What browsers already do by themselves | `modern-web-guidance:modern-web-guidance` | Built-in features before libraries |
@@ -48,7 +48,7 @@ Fill this in for the website. Drop a row that doesn't apply (no form, no form sk
 | 11. Forms | Empty, wrong, sending, failed, sent | `vectorlab-ux-skills:forms` | Nothing typed is ever lost |
 | 12. Phone | Its own design, not a squeezed desktop | `mobile-native`, `vectorlab-ux-skills:viewports` | Thumb reach, real heights, no hover |
 | 13. Break it | Long names, slow internet, weak phone | `break-ui`, `fix-layout-shift`, `optimize-web-animations` | Fix what breaks, then test again |
-| 14. Final check | Access, sameness, originality | `design:accessibility-review`, `audit-ai-design-slop`, `audit-reference-originality` | Compare with `screens/` |
+| 14. Final check | Access, sameness, originality | `design:accessibility-review`, `audit-ai-design-slop`, `audit-reference-originality` | Compare every section with `screens/`: as rich, and not a copy |
 | 15. Score | Each section out of 10 | `workflow-score-to-target` | **STOP 3** only when every section has 9 or more and no known fault is left. Raise the work, never the number |
 
 ## Menu for special pieces
@@ -92,6 +92,7 @@ Keep the normal cursor visible over links and text fields.
 - Complete with reduced motion, without WebGL and without JavaScript
 - First view within 2.5 seconds on a phone connection, nothing jumps, no console errors
 - Every link opens a finished page; forms were tested with test details only
-- Nothing from the reference is left
+- Every item from "What makes it look expensive" is there, and no section looks plainer than the reference's
+- No name, sentence, picture, artwork, figure or code from the reference is left
 - `skills-log.md` is filled in
 - The user gets a list of every placeholder still to fill, and of what couldn't be checked
