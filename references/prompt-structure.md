@@ -2,9 +2,9 @@
 
 Sections in this order. Leave out one that doesn't apply, and never leave a heading empty. Sections 5, 6, 9 and 10 carry the look, so give them the most room.
 
-1. **Title and source.** What to build in one line, the reference address, the date studied, that **structure, motion and materials follow the reference**, and that brand, words, people, pictures and numbers are the user's own.
+1. **Title and source.** What to build in one line, the reference address, the date studied, that **the level of craft, the materials and the kind of motion follow the reference**, which fingerprints were replaced, and that brand, words, people, pictures and numbers are the user's own.
 2. **Screenshots.** What each folder shows, and what the pictures get wrong (repeated scenes, areas that didn't load).
-3. **Before you build.** Read the project first. Up to five questions in one message, each with a suggested answer, the first being which pages. A short plan, then wait for yes. What not to copy. Never invent proof.
+3. **Before you build.** Read the project first. Up to five questions in one message, each with a suggested answer, the first being which pages. A short plan, then wait for yes. What not to copy, with the reference's fingerprints named one by one. Never invent proof.
 4. **How the skills work.** The rules below.
 5. **The idea in one paragraph.** What the page feels like and what one thing it asks for.
 6. **What makes it look expensive.** The 5 to 8 things from step 4, each with the screenshot that shows it and its values. Then the six choices: structure, colours, fonts, big moment, cursor, page change.
@@ -93,6 +93,7 @@ Keep the normal cursor visible over links and text fields.
 - First view within 2.5 seconds on a phone connection, nothing jumps, no console errors
 - Every link opens a finished page; forms were tested with test details only
 - Every item from "What makes it look expensive" is there, and no section looks plainer than the reference's
+- Someone who knows the reference would not take this for its website: every fingerprint has been replaced
 - No name, sentence, picture, artwork, figure or code from the reference is left
 - `skills-log.md` is filled in
 - The user gets a list of every placeholder still to fill, and of what couldn't be checked

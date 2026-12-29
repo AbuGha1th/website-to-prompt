@@ -72,7 +72,9 @@ Each number is measured or marked as a suggestion. Each fault is something you s
 
 ## 4. Decide
 
-**The reference's look is the reason the user chose it. Keep it.** The structure, materials, light, depth, density and motion follow the reference. The brand, words, people, pictures, artwork and code are new. Someone who puts the finished website beside the reference should say "same world, same level", never "a plainer version" and never "a copy". A new concept with a new look is a different job: only do it when the user asks for it.
+**Keep the richness, change the fingerprints.** The user chose the reference for how good it looks, so its level of craft, materials, light, depth, density and kind of motion stay. The brand, words, people, pictures, artwork and code are new. Someone who puts the two side by side should say "same level", never "a plainer version" and never "that's their website".
+
+**The fingerprints** are the three to five parts people recognise the reference by. They are usually the accent colour, the layout of the first view, the one big object or illustration, and sometimes the way headlines are marked. List them, then replace each with something **equally rich** that comes from the new website's own idea. Changing only the hue or the icons is not enough: a layered block becomes a drawer of cards, not a block in another colour. If the user asks for a close rebuild for private use, keep more, but never the name, logo, words, pictures or code.
 
 Before anything else, write down **what makes it look expensive**: 5 to 8 things you can point at in the screenshots, such as a floating product panel with a deep soft shadow, artwork behind it, an isometric block, a serif headline with one marked word, light entering from a corner. Each one goes into the prompt with exact values, or with something equally rich in its place. None may silently disappear.
 
@@ -81,7 +83,7 @@ Then settle:
 - **one** big moment, taken from the strongest thing the reference does and pushed further
 - the 3 to 7 special pieces found in step 3, each with a skill where one fits
 - the cursor and the page change: what the reference does, or one that suits its look
-- colours and fonts: the reference's kind of palette and type, with the user's own accent. Suggest keeping the accent if they have none
+- colours and fonts: the reference's kind of contrast and type, with the user's own accent. If they have none, suggest one that means something in the new idea and is clearly not the reference's
 
 Never ban a material the reference uses. A line like "no gradients, no glass, no glow" on a website that lives from them is how a rich reference becomes a flat page. Restraint means one loud moment at a time, not empty screens.
 
@@ -101,7 +103,7 @@ Read `references/prompt-structure.md` and follow its order. Plain, short sentenc
 
 A prompt can read well and still build a flat page, so test it before you hand it over. Build the first view and one special piece in `first-screen/index.html` as plain HTML, with the prompt's own values, original artwork and new words. Photograph it on desktop and phone and put it beside the reference's first view.
 
-Flatter, emptier or cheaper than the reference: fix the design **and** the values in the prompt, then look again. Check for clipped letters, covered text, empty places and sideways scroll. The prompt then names `first-screen/` as the working example and the lowest level allowed.
+Flatter, emptier or cheaper than the reference, or easy to mistake for it: fix the design **and** the values in the prompt, then look again. Check for clipped letters, covered text, empty places and sideways scroll. The prompt then names `first-screen/` as the working example and the lowest level allowed.
 
 ## 7. Check, then deliver
 
@@ -110,7 +112,8 @@ Flatter, emptier or cheaper than the reference: fix the design **and** the value
 - every named skill is installed under exactly that name
 - every number matches what you measured
 - each of the 5 to 8 things that make it look expensive is in the prompt, with values
-- nothing the reference relies on is banned
+- no kind of material the reference relies on is banned
+- every fingerprint is listed with what replaces it
 - read it once as the builder: could you start without asking what something means?
 
 Add one line to the log. Reply with the link to the prompt and the screenshots, what makes the site work, its main faults, and what you couldn't check. If screenshots show private details of real people, warn the user not to share that folder. Show the picture of the first screen. Say plainly that only this part has been built, not the whole website.

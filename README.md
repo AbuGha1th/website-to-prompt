@@ -15,7 +15,7 @@ example-study/
 
 The prompt covers the idea, design system, special pieces, every page, motion, the reference's real faults with fixes, and a checklist for "finished". It names the right skill at each building step, and stops twice so you can choose a first screen and approve the big moment.
 
-The new website keeps the reference's kind of look: its materials, light, depth and motion. The brand, words, pictures, artwork and code are new. A small log of earlier prompts keeps two websites from coming out alike.
+The new website keeps the reference's richness: its craft, materials, light, depth and motion. The parts people recognise it by, such as the accent colour, the first view and the main illustration, are replaced. The brand, words, pictures and code are new. A small log of earlier prompts keeps two websites from coming out alike.
 
 ## Install
 
@@ -35,7 +35,7 @@ The prompts call other people's skills by name, such as `impeccable`, `ui-resear
 
 ## Fair use
 
-It takes the kind of look and the craft, not the content. The prompts forbid copying names, words, pictures, logos and code, and forbid invented reviews or numbers. The study only looks: it sends no forms and creates no accounts. Screenshots can contain other people's work and private details, so keep them to yourself.
+It takes the level of craft, not the content or the parts a website is known for. The prompts forbid copying names, words, pictures, logos and code, and forbid invented reviews or numbers. The study only looks: it sends no forms and creates no accounts. Screenshots can contain other people's work and private details, so keep them to yourself.
 
 ## License
 
