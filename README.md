@@ -1,8 +1,16 @@
 # website-to-prompt
 
-A Claude Code skill. Give it a website address. It takes the site apart the way a full-stack developer would, proves the hardest part of a new one, and writes a complete build plan for an **original** website with the same level of craft.
+A Claude Code skill. Give it a website address. It takes the site apart the way a full-stack developer would, proves the hardest part of a new one, and writes a complete build plan, in one of three ways.
 
 > analyse this website and make me a prompt based on it: example.com
+
+## Three ways
+
+| Say | You get |
+|---|---|
+| "copy example.com" | The same build, sizes and movement, measured beside the original. Names, words, pictures and code are replaced unless the website is yours |
+| "recreate example.com" | An original website of the same kind and level. This is the default |
+| "make it better than example.com" | The same level first, then beyond it, with a list of victories that have to be proved |
 
 ## How it works
 
@@ -22,7 +30,9 @@ example-study/
   proof/                the hardest part of the new website, running
 ```
 
-The new website keeps the reference's richness: its craft, materials, light, depth and motion. The parts people recognise it by are replaced. The brand, words, pictures and code are new. A small log of earlier prompts keeps two websites from coming out alike.
+Except in a close copy, the new website keeps the reference's richness: its craft, materials, light, depth and motion. The parts people recognise it by are replaced. The brand, words, pictures and code are new. A small log of earlier prompts keeps two websites from coming out alike.
+
+The `effects/` folder holds a small library of finished effects: backgrounds, page changes, buttons, links, cursors, scroll bars, nature sounds (no music) and colour palettes. See it running: `cd effects && python3 -m http.server 8964`, then open http://localhost:8964. `node scripts/pick.mjs` draws a set that suits a style.
 
 **Film and photos first.** The main object comes from real film, photos or live drawing in the browser. Blender is the last resort, and the skill asks you before it uses it. The same goes for pictures or film that cost money.
 
@@ -40,11 +50,11 @@ Start a new session and type `/website-to-prompt` with an address, or just ask i
 
 ## Other skills
 
-The prompts call other people's skills by name, such as `impeccable`, `ui-research` and `emil-design-eng`. They aren't included here. Without them it still works: the missing ones are skipped and the description in the prompt is used instead.
+The prompts call other people's skills by name, each at the step where it helps. `references/skills.md` lists them with what to take and what to leave. They aren't included here. Without them it still works: the missing ones are skipped and the description in the prompt is used instead.
 
 ## Fair use
 
-It takes the level of craft, not the content or the parts a website is known for. The prompts forbid copying names, words, pictures, logos and code, and forbid invented reviews or numbers. The study only looks: it sends no forms and creates no accounts. Screenshots can contain other people's work and private details, so keep them to yourself.
+It takes the level of craft, not the content. A close copy of somebody else's website is for learning and private use. The prompts forbid copying names, words, pictures, logos and code, and forbid invented reviews or numbers. The study only looks: it sends no forms and creates no accounts. Screenshots can contain other people's work and private details, so keep them to yourself.
 
 ## License
 

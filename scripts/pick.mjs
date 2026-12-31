@@ -1,0 +1,28 @@
+// node pick.mjs --mood nature,quiet --name "Loftyard" [--material ink] [--ground dark|light] [--log effects-log.json] [--save] [--seed 3]    draws a set that suits the style
+// node pick.mjs --code silk                                                          prints the code to copy
+// node pick.mjs --list                                                                                 all of them
+import fs from 'node:fs';
+const D = new URL('../effects/', import.meta.url), KINDS = { backgrounds: .25, pictures: .5, pages: 0, press: 0, links: 0, pointer: .3, trails: .4, scrollbars: 0 }, L = {}; for (const k in KINDS) L[k] = await import(new URL(k + '.mjs', D)); const palettes = (await import(new URL('palettes.mjs', D))).default;
+const A = process.argv.slice(2), val = k => { const i = A.indexOf('--' + k); return i < 0 ? '' : A[i + 1]; }, all = Object.entries(L).flatMap(([k, m]) => m.default.map(e => ({ ...e, kind: k })));
+if (A[0] === '--list') { for (const k in L) console.log(`\n${k}\n` + L[k].default.map(e => `  ${e.id.padEnd(22)} ${'!'.repeat(e.loud).padEnd(3)}${e.moods.length > 9 ? 'any' : e.moods.join(' ')}\n${' '.repeat(27)}${e.note}`).join('\n')); process.exit(); }
+if (A[0] === '--code') { for (const id of A.slice(1)) for (const e of all.filter(e => e.id === id)) console.log(`/* ${e.kind}: ${e.id}. ${e.note} */\n${L[e.kind].css && e.kind !== 'press' ? '/* shared css */ ' + L[e.kind].css + '\n' : ''}${e.css ? '/* css */ ' + e.css + '\n' : ''}${e.run ? `// js, with the helpers at the top of effects/${e.kind}.mjs and base.mjs\n` + e.run : ''}\n`); process.exit(); }
+const MOODS = [...new Set(palettes.flatMap(p => p.moods))], mood = val('mood').split(',').filter(Boolean), odd = mood.filter(m => !MOODS.includes(m)), name = val('name'); if (!mood.length || !name || odd.length) { console.error(`${odd.length ? 'Unknown mood: ' + odd.join() + '\n' : ''}node pick.mjs --mood <one to three of: ${MOODS.join(', ')}> --name "<website>"`); process.exit(1); }
+const log = val('log') || 'effects-log.json', past = fs.existsSync(log) ? JSON.parse(fs.readFileSync(log, 'utf8')) : [], recent = new Set(past.filter(p => p.name !== name).slice(-5).flatMap(p => Object.values(p.set)));
+let s = [...name + (val('seed') || '')].reduce((a, c) => (a * 31 + c.charCodeAt(0)) >>> 0, 7); const rnd = () => { let x = s = (s + 0x6d2b79f5) >>> 0; x = Math.imul(x ^ x >>> 15, x | 1); x ^= x + Math.imul(x ^ x >>> 7, x | 61); return ((x ^ x >>> 14) >>> 0) / 2 ** 32; };
+// One material runs through the whole website: the first one drawn, or --material, decides which.
+const FAMILY = { water: 'pool-light wet-glass tide clear-glass', light: 'window-light leaf-shadow lit-relief lamp-switch', ink: 'ink-in-water ink-bleed melts-into', cloth: 'silk melts-into', paper: 'torn-paper window-light', meadow: 'grass-bends leaf-shadow' }, kin = id => Object.keys(FAMILY).filter(f => FAMILY[f].split(' ').includes(id)); let family = val('material');
+if (family && !FAMILY[family]) { console.error('Materials: ' + Object.keys(FAMILY).join(', ')); process.exit(1); }
+const pull = id => { const f = kin(id); return !family || !f.length ? 1 : f.includes(family) ? 9 : 0; }; // another material never mixes in
+const draw = list => { const fit = list.map(e => [e, Math.max(val('material') && kin(e.id).includes(family) ? .7 : 0, e.moods.length > 9 ? .3 : e.moods.filter(m => mood.includes(m)).length) ** 2 * pull(e.id)]).filter(x => x[1]), W = fit.reduce((a, x) => a + x[1], 0); let r = rnd() * W; for (const [e, w] of fit) if ((r -= w) <= 0) return e; return fit.at(-1)?.[0]; };
+const dark = p => parseInt(p.paper.slice(3, 5), 16) < 110, fits = (e, g) => !e.ground || !g || e.ground === g;
+const set = {}; let loud = 0, ground = val('ground');
+for (const k of Object.keys(KINDS).map((k, i) => [i < 2 ? i - 2 : rnd(), k]).sort((a, b) => a[0] - b[0]).map(x => x[1])) {
+  const none = L[k].default.find(e => e.none)?.id ?? 'none', other = { trails: 'pointer', pointer: 'trails' }[k]; // the hand gets a cursor or a trail, not both
+  if (rnd() < KINDS[k] && !(k === 'backgrounds' && val('material')) || (set[other] && !['none', 'system-arrow', 'no-trail'].includes(set[other]))) { set[k] = none; continue; }
+  const free = L[k].default.filter(e => !e.none && !e.finish && e.loud + loud <= 4 && fits(e, ground)), e = draw(free.filter(e => !recent.has(e.id))) || draw(free);
+  set[k] = e?.id ?? none; loud += e?.loud ?? 0; ground ||= e?.ground ?? ''; if (!family && e) family = kin(e.id)[0] ?? '';
+}
+const cool = p => parseInt(p.main.slice(5), 16) > parseInt(p.main.slice(1, 3), 16), wet = all.some(e => e.cool && set[e.kind] === e.id), grounds = palettes.filter(p => (!wet || cool(p)) && (!ground || dark(p) === (ground === 'dark'))), near = grounds.filter(p => p.moods.some(m => mood.includes(m))), pool = near.length > 2 ? near : grounds.map(p => ({ ...p, moods: mood })), pal = draw(pool.filter(p => !recent.has(p.id))) || draw(pool); set.palette = pal.id;
+for (const k of [...Object.keys(KINDS), 'palette']) { const e = all.find(e => e.id === set[k] && e.kind === k); console.log(`${k.padEnd(12)} ${set[k].padEnd(24)} ${k === 'palette' ? pal.light + ': ' + [pal.paper, pal.ink, pal.main, pal.second, pal.accent].join(' ') : e?.note ?? 'nothing: leave it still, or design one for this subject'}`); }
+if (family) console.log(`${'material'.padEnd(12)} ${family}`);
+console.log('\nA suggestion, not an order. Replace what does not belong to the subject, and write down why. Another draw: --seed 2'); if (A.includes('--save')) { fs.writeFileSync(log, JSON.stringify([...past.filter(p => p.name !== name), { name, mood, set }], null, 1)); console.log('Saved in ' + log); }

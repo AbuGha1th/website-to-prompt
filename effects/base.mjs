@@ -1,0 +1,47 @@
+// Shared by the effects. MIT, part of website-to-prompt. Copy it once, next to the effects you take.
+export const still = () => matchMedia('(prefers-reduced-motion:reduce)').matches;
+export const fine = () => matchMedia('(hover:hover) and (pointer:fine)').matches;
+export const tone = (el, name, fallback = '#888') => getComputedStyle(el).getPropertyValue('--' + name).trim() || fallback;
+export const make = (html, into) => { const t = document.createElement('template'); t.innerHTML = html.trim(); const e = t.content.firstChild; into?.append(e); return e; };
+export const on = (el, map, opt) => { for (const k in map) el.addEventListener(k, map[k], opt); return () => { for (const k in map) el.removeEventListener(k, map[k], opt); }; };
+// One canvas inside el. Sleeps when out of view, one still picture with reduced motion. draw(ctx, { w, h, t, dt, x, y, inside })
+export function canvas(el, draw, { front = false, dpr = 1.5, frozen = false } = {}) {
+  const c = make(`<canvas aria-hidden="true" style="position:absolute;inset:0;width:100%;height:100%;pointer-events:none;${front ? 'z-index:5' : 'z-index:0'}"></canvas>`), g = c.getContext('2d'); el.prepend(c);
+  const s = { w: 0, h: 0, t: 0, dt: 0, x: 0, y: 0, inside: false, el }; let id = 0, old = 0, seen = false;
+  const one = () => { g.setTransform(d(), 0, 0, d(), 0, 0); g.clearRect(0, 0, s.w, s.h); draw(g, s); }, d = () => Math.min(devicePixelRatio, dpr);
+  const loop = n => { id = requestAnimationFrame(loop); s.dt = Math.min(.05, (n - old) / 1000); old = n; s.t += s.dt; one(); };
+  const run = () => { cancelAnimationFrame(id); if (still() || frozen) { s.t = 6; one(); } else if (seen && !document.hidden) { old = performance.now(); id = requestAnimationFrame(loop); } };
+  const ro = new ResizeObserver(() => { s.w = el.clientWidth; s.h = el.clientHeight; c.width = s.w * d(); c.height = s.h * d(); s.fresh = true; run(); }); ro.observe(el);
+  const io = new IntersectionObserver(e => { seen = e[0].isIntersecting; run(); }); io.observe(el);
+  const off = on(el, { pointermove: e => { const r = el.getBoundingClientRect(); s.x = e.clientX - r.left; s.y = e.clientY - r.top; s.inside = true; }, pointerleave: () => s.inside = false }), v = on(document, { visibilitychange: run });
+  return () => { cancelAnimationFrame(id); ro.disconnect(); io.disconnect(); off(); v(); c.remove(); };
+}
+// One full-size shader. body fills `vec3 col` from `vec2 p` (height = 1), `float t`, `vec2 m` and the colours a, b, c.
+export function shader(el, body, names = ['paper', 'second', 'accent']) {
+  const c = make('<canvas aria-hidden="true" style="position:absolute;inset:0;width:100%;height:100%;pointer-events:none;z-index:0"></canvas>'), g = c.getContext('webgl', { antialias: false }); if (!g) return () => {}; el.prepend(c);
+  const sh = (k, s) => { const o = g.createShader(k); g.shaderSource(o, s); g.compileShader(o); if (!g.getShaderParameter(o, g.COMPILE_STATUS)) throw Error(g.getShaderInfoLog(o)); return o; }, pr = g.createProgram();
+  g.attachShader(pr, sh(g.VERTEX_SHADER, 'attribute vec2 q;void main(){gl_Position=vec4(q,0.,1.);}')); g.attachShader(pr, sh(g.FRAGMENT_SHADER, `precision highp float;uniform vec2 r,m;uniform float t;uniform vec3 a,b,c;float h(vec2 p){p=fract(p*vec2(123.34,456.21));p+=dot(p,p+45.32);return fract(p.x*p.y);}float n(vec2 p){vec2 i=floor(p),f=fract(p);f=f*f*(3.-2.*f);return mix(mix(h(i),h(i+vec2(1,0)),f.x),mix(h(i+vec2(0,1)),h(i+1.),f.x),f.y);}float fbm(vec2 p){float s=0.,k=.5;for(int i=0;i<4;i++){s+=k*n(p);p=p*2.03+7.1;k*=.5;}return s;}void main(){vec2 p=gl_FragCoord.xy/r.y;vec3 col=a;${body}col+=(h(gl_FragCoord.xy)-.5)*.012;gl_FragColor=vec4(col,1.);}`)); g.linkProgram(pr); g.useProgram(pr);
+  g.bindBuffer(g.ARRAY_BUFFER, g.createBuffer()); g.bufferData(g.ARRAY_BUFFER, new Float32Array([-1, -1, 3, -1, -1, 3]), g.STATIC_DRAW); g.enableVertexAttribArray(0); g.bindAttribLocation(pr, 0, 'q'); g.vertexAttribPointer(g.getAttribLocation(pr, 'q'), 2, g.FLOAT, false, 0, 0);
+  const U = k => g.getUniformLocation(pr, k), rgb = v => { const x = document.createElement('canvas').getContext('2d'); x.fillStyle = v; x.fillRect(0, 0, 1, 1); return [...x.getImageData(0, 0, 1, 1).data].slice(0, 3).map(i => i / 255); }; ['a', 'b', 'c'].forEach((k, i) => g.uniform3fv(U(k), rgb(tone(el, names[i]))));
+  let id = 0, seen = false, t = 8, old = 0, mx = .5, my = .5, x = .5, y = .5; const one = () => { g.uniform1f(U('t'), t); g.uniform2f(U('m'), x, y); g.drawArrays(g.TRIANGLES, 0, 3); }, loop = n => { id = requestAnimationFrame(loop); t += Math.min(.05, (n - old) / 1000); old = n; x += (mx - x) * .05; y += (my - y) * .05; one(); }, run = () => { cancelAnimationFrame(id); if (still()) one(); else if (seen && !document.hidden) { old = performance.now(); id = requestAnimationFrame(loop); } };
+  const ro = new ResizeObserver(() => { c.width = el.clientWidth * .75; c.height = el.clientHeight * .75; g.viewport(0, 0, c.width, c.height); g.uniform2f(U('r'), c.width, c.height); run(); }); ro.observe(el); const io = new IntersectionObserver(e => { seen = e[0].isIntersecting; run(); }); io.observe(el);
+  const off = on(el, { pointermove: e => { const q = el.getBoundingClientRect(); mx = (e.clientX - q.left) / q.width; my = 1 - (e.clientY - q.top) / q.height; } }), v = on(document, { visibilitychange: run });
+  return () => { cancelAnimationFrame(id); ro.disconnect(); io.disconnect(); off(); v(); g.getExtension('WEBGL_lose_context')?.loseContext(); c.remove(); };
+}
+
+// Small WebGL2 bench for effects that remember: pass(fragment)(target, uniforms), pair(w, h) = two half-float pictures that swap.
+export function bench(el, front = false) {
+  const c = make(`<canvas aria-hidden="true" style="position:absolute;inset:0;width:100%;height:100%;pointer-events:none;z-index:${front ? 5 : 0}"></canvas>`), g = c.getContext('webgl2', { alpha: true, premultipliedAlpha: true, antialias: false }); if (!g || !g.getExtension('EXT_color_buffer_float')) return null; el.prepend(c);
+  const sh = (k, s) => { const o = g.createShader(k); g.shaderSource(o, s); g.compileShader(o); if (!g.getShaderParameter(o, g.COMPILE_STATUS)) throw Error(g.getShaderInfoLog(o)); return o; }, vs = sh(g.VERTEX_SHADER, '#version 300 es\nout vec2 v;void main(){v=vec2((gl_VertexID<<1)&2,gl_VertexID&2);gl_Position=vec4(v*2.-1.,0.,1.);}');
+  g.bindVertexArray(g.createVertexArray());
+  const pass = body => { const p = g.createProgram(); g.attachShader(p, vs); g.attachShader(p, sh(g.FRAGMENT_SHADER, `#version 300 es\nprecision highp float;in vec2 v;out vec4 o;${body}`)); g.linkProgram(p); const U = {}; return (to, u) => { g.useProgram(p); let n = 0; for (const k in u) { const l = U[k] ??= g.getUniformLocation(p, k), x = u[k]; if (x?.tex) { g.activeTexture(g.TEXTURE0 + n); g.bindTexture(g.TEXTURE_2D, x.tex); g.uniform1i(l, n++); } else if (x.length) g[`uniform${x.length}fv`](l, x); else g.uniform1f(l, x); } g.bindFramebuffer(g.FRAMEBUFFER, to?.fb ?? null); g.viewport(0, 0, to?.w ?? c.width, to?.h ?? c.height); g.drawArrays(g.TRIANGLES, 0, 3); }; };
+  const pic = (w, h) => { const tex = g.createTexture(); g.bindTexture(g.TEXTURE_2D, tex); g.texImage2D(g.TEXTURE_2D, 0, g.RGBA16F, w, h, 0, g.RGBA, g.HALF_FLOAT, null); for (const [k, x] of [[g.TEXTURE_MIN_FILTER, g.LINEAR], [g.TEXTURE_MAG_FILTER, g.LINEAR], [g.TEXTURE_WRAP_S, g.CLAMP_TO_EDGE], [g.TEXTURE_WRAP_T, g.CLAMP_TO_EDGE]]) g.texParameteri(g.TEXTURE_2D, k, x); const fb = g.createFramebuffer(); g.bindFramebuffer(g.FRAMEBUFFER, fb); g.framebufferTexture2D(g.FRAMEBUFFER, g.COLOR_ATTACHMENT0, g.TEXTURE_2D, tex, 0); g.clearColor(0, 0, 0, 0); g.clear(g.COLOR_BUFFER_BIT); return { tex, fb, w, h, free: () => { g.deleteTexture(tex); g.deleteFramebuffer(fb); } }; };
+  const pair = (w, h) => { let a = pic(w, h), b = pic(w, h); return { get now() { return a; }, get next() { return b; }, swap() { [a, b] = [b, a]; }, free() { a.free(); b.free(); } }; };
+  return { c, g, pass, pair, end: () => { g.getExtension('WEBGL_lose_context')?.loseContext(); c.remove(); } };
+}
+export const rgb = v => { const x = document.createElement('canvas').getContext('2d'); x.fillStyle = v; x.fillRect(0, 0, 1, 1); return [...x.getImageData(0, 0, 1, 1).data].slice(0, 3).map(i => i / 255); };
+// Runs frame(dt, hand) at 60 steps a second only while something still moves: `rest` seconds after the last touch it stops.
+export function living(el, size, frame, rest = 5) {
+  let id = 0, seen = false, old = 0, left = 0, late = 0; const hand = { x: 0, y: 0, dx: 0, dy: 0, on: false }, stop = () => { cancelAnimationFrame(id); id = 0; }, loop = n => { id = requestAnimationFrame(loop); late += Math.min(.05, (n - old) / 1000); old = n; let k = 0; while (late >= 1 / 60 && k++ < 2) { late -= 1 / 60; left -= 1 / 60; frame(hand); hand.dx = hand.dy = 0; } if (k > 2) late = 0; if (left < 0) stop(); }, wake = () => { left = rest; if (!id && seen && !document.hidden) { old = performance.now(); id = requestAnimationFrame(loop); } };
+  const off = on(el, { pointermove: e => { const r = el.getBoundingClientRect(), x = (e.clientX - r.left) / r.width, y = 1 - (e.clientY - r.top) / r.height; if (hand.on) { hand.dx += x - hand.x; hand.dy += y - hand.y; } hand.x = x; hand.y = y; hand.on = true; wake(); }, pointerleave: () => { hand.on = false; } }), ro = new ResizeObserver(() => size(el.clientWidth, el.clientHeight)), io = new IntersectionObserver(e => { seen = e[0].isIntersecting; if (!seen) stop(); }); ro.observe(el); io.observe(el); return () => { stop(); off(); ro.disconnect(); io.disconnect(); };
+}

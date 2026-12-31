@@ -1,5 +1,6 @@
 #!/usr/bin/env node
 // Usage: node capture.mjs <url> <outdir> [desktop|mobile]   (default: both)
+//   --width 768              another width instead (up to 599 counts as a phone)
 //   --stops 0,25,50,75,100   only photograph these points of the scroll, in % (no full page, no measuring)
 //   --scene '#hero'          with --stops: the points are inside this pinned section, not the whole page
 import { browserParts, TRACKERS } from './browser.mjs';
@@ -10,7 +11,7 @@ import path from 'node:path';
 
 const args = process.argv.slice(2);
 const flag = n => { const i = args.indexOf(`--${n}`); return i < 0 ? undefined : args.splice(i, 2)[1]; };
-const stops = flag('stops')?.split(',').map(Number), scene = flag('scene');
+const stops = flag('stops')?.split(',').map(Number), scene = flag('scene'), width = +(flag('width') ?? 0);
 const [url, out, only] = args;
 if (!/^https?:\/\//.test(url || '') || !out) { console.error('Usage: capture.mjs <http(s) url> <outdir> [desktop|mobile] [--stops 0,25,50,75,100 [--scene <css selector>]]'); process.exit(1); }
 if ((scene && !stops) || stops?.some(s => !(s >= 0 && s <= 100))) { console.error('--stops needs numbers from 0 to 100, and --scene needs --stops'); process.exit(1); }
@@ -20,7 +21,12 @@ const DEVICES = {
   desktop: { viewport: { width: 1440, height: 900 } },
   mobile: { viewport: { width: 390, height: 844 }, isMobile: true, hasTouch: true },
 };
-const MAX = 45; // shortcut: 45 screens per page, raise it if a page reports "cut short"
+if (width) {
+  const small = width < 600;
+  for (const k in DEVICES) delete DEVICES[k];
+  DEVICES[`w${width}`] = { viewport: { width, height: small ? 844 : width < 1000 ? 1024 : 1080 }, isMobile: small, hasTouch: small };
+}
+const MAX = 100; // shortcut: 100 screens per page, about as tall as one PNG can get; split the page if it reports "cut short"
 
 const measure = () => {
   const vis = e => { const r = e.getBoundingClientRect(); return r.width > 1 && r.height > 1; };

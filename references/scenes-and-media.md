@@ -34,7 +34,7 @@ One per scene. In the prompt it stands beside the scroll sheet.
 
 **Mixing is what the best ones do.** A real picture or model as the body, live air and light around it, the pointer's trace on top, words in HTML.
 
-Installed helpers, read before naming: `threejs-landscape`, `3d-high-resolution-textures`, `3d-sky-background`, `threejs-weather`, `project-depth-mapped-layers`, `refract-liquid-glass`, `light-threejs-backgrounds`, `scroll-scrubbed-visual-sequence`. Real objects: `realism.md`.
+Helpers for each: `skills.md`. Real objects: `realism.md`.
 
 ## The finish: from render to picture
 

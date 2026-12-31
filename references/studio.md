@@ -57,7 +57,7 @@ Read every heading aloud together with its line and its button. Then:
 
 **One sheet first.** Small versions of all pictures side by side. Cover the names: one shoot? The one that falls out is made again, before anything is made large. A paid try that hangs is looked up, never simply sent again: it may have been charged. Yes to a look is not yes to a price.
 
-**Sound:** only if the subject has one: fire, water, a latch, paper. The sounds of the place, not a tune. Off until the visitor presses, with a switch that stays in view, silent when the tab is hidden, and nothing is lost without it. Same rights line as a picture.
+**Sound:** only if the place itself has one, and never music. Rules and ready sounds in `touch.md`, part 4. A recording gets the same rights line as a picture.
 
 ## 3. Motion developer: what happens when someone interferes (stages 3 to 5)
 

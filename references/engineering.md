@@ -1,6 +1,6 @@
 # How it is built, and how ours will be
 
-1. Read the x-ray · 2. Effect cards · 3. The system · 4. Budgets and steps · 5. The judge
+1. Read the x-ray · 2. Effect cards · 3. The system · 4. Budgets · 5. The judge
 
 ## 1. Read the x-ray
 
@@ -78,7 +78,7 @@ public/media/                                   finished files only
 checks/                                         the scripts behind the gates
 ```
 
-## 4. Budgets and steps
+## 4. Budgets
 
 Starting points. Replace them with what the proof measures.
 
@@ -97,16 +97,7 @@ For scale (measured on 30 December 2026): igloo.inc draws 40,000 to 47,000 trian
 
 **Textures:** 2048 for what fills the screen, 1024 for the rest. WebP is enough for a few. From about ten large ones on, packed textures (KTX2) save graphics memory; they need the KTX tools. Models: `npx @gltf-transform/cli optimize in.glb out.glb --texture-size 1024 --texture-compress webp`, then look at the result.
 
-**The order of building.** Riskiest first, each with a gate:
-
-1. **Skeleton:** pages, words, state, still pictures. *Gate: complete without scripts, on phone and desktop.*
-2. **The big moment** from `proof/`. *Gate: judge, and frame time on a real phone.*
-3. **Media:** all files made, compressed, listed. *Gate: weights.*
-4. **The other scenes,** one at a time. *Gate: forwards, backwards, fast scroll, resize.*
-5. **Hand-overs:** between scenes, pages and states. *Gate: back button, focus, no jump, no flash.*
-6. **Data:** forms, editor, messages. *Gate: a test entry arrives, a wrong one doesn't, twenty quick ones are stopped.*
-7. **Breaking it:** no graphics, reduced motion, slow line, long names, a tab left open for ten minutes. *Gate: list of faults empty.*
-8. **Going live:** preview, checks again, then the real address with the user's yes.
+**The order of building,** with its gates, stands in the table in `prompt-structure.md`.
 
 ## 5. The judge
 
