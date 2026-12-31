@@ -1,21 +1,30 @@
 # website-to-prompt
 
-A Claude Code skill. Give it a website address and it studies the site, then writes a complete prompt for building an **original** website with the same level of craft.
+A Claude Code skill. Give it a website address. It takes the site apart the way a full-stack developer would, proves the hardest part of a new one, and writes a complete build plan for an **original** website with the same level of craft.
 
 > analyse this website and make me a prompt based on it: example.com
+
+## How it works
+
+1. **Take apart.** Pictures of every important page and scroll scene, and an x-ray of what is really running: libraries, graphics work, file weights, loading order.
+2. **Explain.** Why it looks expensive, how each special effect is done, and its real faults.
+3. **Design.** Our own idea, scene by scene, with three different first views to choose from.
+4. **Prove.** The part most likely to fail is built and running, then scored by a judge who hasn't seen the work.
+5. **Write.** A build plan in steps, each with a check it must pass.
 
 ## What you get
 
 ```
 example-study/
-  REBUILD-PROMPT.md     the prompt, ready to paste into a new session
-  screens/              desktop and phone pictures of up to six pages
-  first-screen/         a working first view, as proof of the look
+  REBUILD-PROMPT.md     the build plan, ready to paste into a new session
+  screens/              desktop and phone pictures of pages, states and scroll scenes
+  xray/                 how the reference is built, measured
+  proof/                the hardest part of the new website, running
 ```
 
-The prompt covers the idea, design system, special pieces, every page, motion, the reference's real faults with fixes, and a checklist for "finished". It names the right skill at each building step, and stops twice so you can choose a first screen and approve the big moment.
+The new website keeps the reference's richness: its craft, materials, light, depth and motion. The parts people recognise it by are replaced. The brand, words, pictures and code are new. A small log of earlier prompts keeps two websites from coming out alike.
 
-The new website keeps the reference's richness: its craft, materials, light, depth and motion. The parts people recognise it by, such as the accent colour, the first view and the main illustration, are replaced. The brand, words, pictures and code are new. A small log of earlier prompts keeps two websites from coming out alike.
+**Film and photos first.** The main object comes from real film, photos or live drawing in the browser. Blender is the last resort, and the skill asks you before it uses it. The same goes for pictures or film that cost money.
 
 ## Install
 

@@ -1,28 +1,21 @@
 #!/usr/bin/env node
 // Usage: node capture.mjs <url> <outdir> [desktop|mobile]   (default: both)
-import { createRequire } from 'node:module';
+//   --stops 0,25,50,75,100   only photograph these points of the scroll, in % (no full page, no measuring)
+//   --scene '#hero'          with --stops: the points are inside this pinned section, not the whole page
+import { browserParts, TRACKERS } from './browser.mjs';
 import { execFileSync } from 'node:child_process';
 import fs from 'node:fs';
 import os from 'node:os';
 import path from 'node:path';
 
-const [, , url, out, only] = process.argv;
-if (!/^https?:\/\//.test(url || '') || !out) { console.error('Usage: capture.mjs <http(s) url> <outdir> [desktop|mobile]'); process.exit(1); }
+const args = process.argv.slice(2);
+const flag = n => { const i = args.indexOf(`--${n}`); return i < 0 ? undefined : args.splice(i, 2)[1]; };
+const stops = flag('stops')?.split(',').map(Number), scene = flag('scene');
+const [url, out, only] = args;
+if (!/^https?:\/\//.test(url || '') || !out) { console.error('Usage: capture.mjs <http(s) url> <outdir> [desktop|mobile] [--stops 0,25,50,75,100 [--scene <css selector>]]'); process.exit(1); }
+if ((scene && !stops) || stops?.some(s => !(s >= 0 && s <= 100))) { console.error('--stops needs numbers from 0 to 100, and --scene needs --stops'); process.exit(1); }
 
-// Uses this skill's own playwright-core (npm install), or borrows one from another installed skill on a Mac.
 const { chromium, executablePath } = await browserParts();
-async function browserParts() {
-  try { return { chromium: (await import('playwright-core')).chromium }; } catch (e) { if (e.code !== 'ERR_MODULE_NOT_FOUND') throw e; }
-  const list = d => { try { return fs.readdirSync(d); } catch { return []; } };
-  const skills = path.join(os.homedir(), '.claude/skills'), cache = path.join(os.homedir(), 'Library/Caches/ms-playwright');
-  const home = list(skills).flatMap(d => [path.join(skills, d), path.join(skills, d, 'engine')]).find(d => fs.existsSync(path.join(d, 'node_modules/playwright-core')));
-  const exe = list(cache).filter(d => /^chromium-\d+$/.test(d)).sort((a, b) => b.split('-')[1] - a.split('-')[1])
-    .map(d => path.join(cache, d, 'chrome-mac-arm64/Google Chrome for Testing.app/Contents/MacOS/Google Chrome for Testing')).find(f => fs.existsSync(f));
-  if (!home || !exe) throw new Error('Browser missing. In the skill folder run: npm install && npx playwright-core install chromium');
-  return { chromium: createRequire(path.join(home, 'x.js'))('playwright-core').chromium, executablePath: exe };
-}
-
-const TRACKERS = /googletagmanager|google-analytics|doubleclick|facebook|hotjar|clarity\.ms|segment\.(io|com)|mixpanel|posthog|linkedin|tiktok|bing\.com/;
 const DEVICES = {
   desktop: { viewport: { width: 1440, height: 900 } },
   mobile: { viewport: { width: 390, height: 844 }, isMobile: true, hasTouch: true },
@@ -56,6 +49,40 @@ const measure = () => {
   };
 };
 
+// Travels in half screens, so that whatever the scroll drives also sees the positions in between.
+const travel = (page, to) => page.evaluate(async to => {
+  const from = scrollY, n = Math.max(1, Math.min(60, Math.ceil(Math.abs(to - from) / (innerHeight / 2))));
+  for (let i = 1; i <= n; i++) {
+    scrollTo({ top: from + (to - from) * i / n, behavior: 'instant' });
+    await new Promise(r => requestAnimationFrame(() => requestAnimationFrame(r)));
+  }
+}, to);
+
+async function shootStops(page, name, vh) {
+  const end = () => page.evaluate(() => document.documentElement.scrollHeight - innerHeight);
+  for (let y = 0, n = 0; y < await end() && n < MAX; y += vh, n++) { await travel(page, y); await page.waitForTimeout(150); }
+  await travel(page, 0);
+  const span = await page.evaluate(sel => {
+    const max = document.documentElement.scrollHeight - innerHeight;
+    if (!sel) return [0, max];
+    const r = document.querySelector(sel)?.getBoundingClientRect();
+    return r && [Math.max(0, scrollY + r.top), Math.min(max, scrollY + r.bottom - innerHeight)];
+  }, scene);
+  if (!span) throw new Error(`${name}: nothing on the page matches ${scene}`);
+  const [from, to] = span;
+  if (to - from < 10) throw new Error(`${name}: ${scene || 'the page'} is not taller than the screen, so there is nothing to scroll through`);
+  let last;
+  for (const s of stops) {
+    const y = Math.round(from + (to - from) * s / 100);
+    await travel(page, y); await page.waitForTimeout(900);
+    const pic = await page.screenshot({ path: path.join(out, `${name}-${String(s).padStart(3, '0')}.png`) });
+    const at = Math.round(await page.evaluate(() => scrollY));
+    console.log(`${name} ${s}%: ${at}px${Math.abs(at - y) > 4 ? ` NOT REACHED, wanted ${y}px` : ''}${last?.equals(pic) ? ' SAME PICTURE as the stop before' : ''}`);
+    last = pic;
+  }
+  console.log(`${name}: scrolls for ${Math.round((to - from) / await page.evaluate(() => innerHeight) * 100)}% of the screen height`);
+}
+
 async function shoot(browser, name) {
   const ctx = await browser.newContext(DEVICES[name]);
   const page = await ctx.newPage();
@@ -69,6 +96,7 @@ async function shoot(browser, name) {
   if (!res?.ok()) throw new Error(`${name}: ${url} answered ${res?.status()}`);
   await page.waitForLoadState('load', { timeout: 15000 }).catch(() => {});
   await page.waitForTimeout(3000);
+  if (stops) { await shootStops(page, name, vh); await ctx.close(); return; }
   await page.screenshot({ path: path.join(out, `${name}-first-view.png`) });
 
   // Scroll through once so that lazy pictures and entrances appear.
