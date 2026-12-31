@@ -27,8 +27,11 @@ example-study/
   REBUILD-PROMPT.md     the build plan, ready to paste into a new session
   screens/              desktop and phone pictures of pages, states and scroll scenes
   xray/                 how the reference is built, measured
+  WHO.md                who the new website is for, and the evidence
   proof/                the hardest part of the new website, running
 ```
+
+**A website somebody needs.** The skill asks who it is for, at most three short questions. If you don't know, it looks for a trade that really needs a website in this style, opens real websites of such firms, scores the best three and says how sure it is. You can also ask only that: "who would use a website like this?"
 
 Except in a close copy, the new website keeps the reference's richness: its craft, materials, light, depth and motion. The parts people recognise it by are replaced. The brand, words, pictures and code are new. A small log of earlier prompts keeps two websites from coming out alike.
 

@@ -62,10 +62,11 @@ The normal arrow is often best. An own cursor needs a job: it shows something, f
 | Place | the air of the scene, almost not noticed | rain, wind, thunder, sea, stream, drops, fire, leaves, night, snow |
 | Touch | one short sound for one important press | tick, wood, stone, paper, latch, drop, cloth, gravel |
 
-- **Off until the visitor presses.** One clear switch with words, "Sound on", always in reach. Silent when the tab is hidden, remembered for the visit.
+- **Off until the visitor presses.** One clear switch that says what a press does ("Turn sound on"), always in reach, with a small sign that moves with what is heard. Silent when the tab is hidden, remembered for the visit.
 - **Sound has a place.** It changes with the scene (`mix`), and grows dull behind glass or indoors (`indoors`). Walking from the storm into the warm room must be heard with closed eyes.
 - **Quiet.** Half as loud as you first think. Thunder is rare and far away.
-- **Touch sounds only on a few things.** Never on hover, never on scroll.
+- **Touch sounds only on a few things.** Never on hover, never on scroll, with one exception: the scroll visibly works a machine or a tool. Then the sound follows that work: starts, grows, changes and stops with it.
+- **A switch that seems to do nothing is a fault.** Within a tenth of a second after the press something is heard. Measure what really leaves the page at every place: standing still, working, after switching off, off and on again somewhere else. Nothing may hum on. And say that numbers are no ears: somebody has to listen.
 - What moves and what sounds belong together: the flash first, the thunder two seconds later.
 - `effects/sound.mjs` makes everything from noise, without files. **A good real recording is better**, above all for sea, forest and fire: free licence, noted like a picture, under 300 KB, looped without a gap, checked for music or voices in the background. Then `{ rain: { url, gain } }`.
 - **Listen yourself, or say that nobody has listened.** Measuring finds clipping and wrong levels, not whether it is beautiful.

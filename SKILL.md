@@ -1,6 +1,6 @@
 ---
 name: website-to-prompt
-description: Take a website apart the way a full-stack developer would, then write a complete, ready-to-paste build plan with a working proof of its hardest part, in one of three ways - copy it closely, recreate it the same way as an original website, or make it better than the reference. Use whenever the user gives a website address and asks to analyse it, study it, copy it, clone it, recreate it, rebuild it, beat it or "make me a prompt based on it", also in loose words such as "analyse this website and make me a prompt", "do the same for example.com", "how is this site built", "I want a site like this", or a list of addresses. Also use when they ask for a website build prompt in "our structure". Delivers a folder per website with REBUILD-PROMPT.md, screenshots, measurements and a proof that runs. It does not build the whole website.
+description: Take a website apart the way a full-stack developer would, then write a complete, ready-to-paste build plan with a working proof of its hardest part, in one of three ways - copy it closely, recreate it the same way as an original website, or make it better than the reference. Use whenever the user gives a website address and asks to analyse it, study it, copy it, clone it, recreate it, rebuild it, beat it or "make me a prompt based on it", also in loose words such as "analyse this website and make me a prompt", "do the same for example.com", "how is this site built", "I want a site like this", or a list of addresses. It also settles who the new website is for: from what the user says, with a few questions, or by researching which trade or people need a website in this style. So use it for "who would use a website like this", "what niche fits this style" and "which template should we make next" as well. Also use when they ask for a website build prompt in "our structure". Delivers a folder per website with REBUILD-PROMPT.md, screenshots, measurements and a proof that runs. It does not build the whole website.
 ---
 
 # Website to prompt
@@ -13,6 +13,7 @@ Input: one or more website addresses. Output, per website, in the current projec
   screens/pages/<page>/   desktop and phone: first view, full page
   screens/states/         hovers, open menus, and one folder per scroll scene
   xray/                   how the reference is built, measured
+  WHO.md                  who will use the new website, and the evidence
   proof/                  the hardest part of the new website, running, with its real files
 ```
 
@@ -20,7 +21,9 @@ The plan must work for a builder who has never seen this conversation.
 
 **The point of this skill:** a description of a beautiful website builds a pale copy. What makes the strong ones strong lies below the surface: a whole place instead of an object, pictures and models made before the page, light that is planned, passes that finish the picture, and parts that work together as one system. Find that, design our own, prove it, then write it down.
 
-Address given: start at once, ask nothing first. No address: ask for it. The questions about brand, words and proof belong **inside** the prompt, for the builder to ask.
+Address given: check for an existing study (below), then start stage 1 at once: captures in the background, and look at the first picture. **Then ask who the website is for,** once, in plain text and not with a tool that waits: at most three short questions, with "I don't know, you choose". Leave out what the user has already said. Go on with stages 1 and 2 meanwhile. Still no answer: find the trade yourself. All of it in `references/who.md`. No address: ask for it. The questions about brand, words and proof belong **inside** the prompt, for the builder to ask.
+
+**Only asked who it would suit?** Then do stage 1 for the home page, point 1 of stage 2, and `references/who.md`. Deliver `WHO.md` and stop.
 
 **Several websites:** at most three at a time. Measure side by side, but study and write them one after another. Never change a finished study unless asked. **There is one already?** Read it, list what is missing against stage 1 and the parts list, measure only that, and write a new folder named after the new website.
 
@@ -30,7 +33,7 @@ Address given: start at once, ask nothing first. No address: ask for it. The que
 |---|---|---|
 | 1. Take apart | What is really running? | `screens/`, `xray/` |
 | 2. Explain | Why does it look and feel like this? | Effect cards, the expensive things, the faults |
-| 3. Design | What is ours, and how does it work as a system? | Scene sheets, media list, system plan |
+| 3. Design | Who is it for, what is ours, and how does it work as a system? | `WHO.md`, scene sheets, media list, system plan |
 | 4. Prove | Does the hardest part hold up? | `proof/`, judged |
 | 5. Write | Could a stranger build it? | `REBUILD-PROMPT.md` |
 
@@ -90,7 +93,9 @@ Mark each finding **measured**, **seen** or **guess**. The x-ray's list of metho
 
 Never ban a material the reference uses. One loud moment at a time, not empty screens.
 
-**3a. The idea.** One big moment, said in one sentence: what does the scroll or the hand do? Weak or missing: `references/ideas.md`. For the level to reach: `references/benchmarks.md`.
+**First: who is it for?** Read `references/who.md` and write `WHO.md`: one trade or kind of person who really needs a website that does what this style does well, with evidence. The user's own words come first, then their answers, then your research. Everything after this grows from that buyer. If the user is here, their yes or a change comes before 3a. A close copy for learning has no buyer.
+
+**3a. The idea.** One big moment that proves what this buyer's customer wants to know, said in one sentence: what does the scroll or the hand do? Weak or missing: `references/ideas.md`. For the level to reach: `references/benchmarks.md`.
 
 **3b. The scenes.** Read `references/scenes-and-media.md` and fill in a scene sheet for every scene. The rules:
 
@@ -129,7 +134,7 @@ Then test it:
    **Colour:** `colour.mjs` on the first view, the fullest section and the phone. Every warning is fixed or explained.
 4. **Beside the reference:** `beside.mjs`, for a copy as the main test, otherwise for length, rhythm and type (`references/ways.md`).
 5. **Interfere with it:** the list at the end of `references/studio.md`.
-6. **A stranger** says what is sold and what to press, from the pictures alone (`references/studio.md`, part 1).
+6. **Two strangers,** from the pictures alone: a visitor says what is sold, to whom and what to press; an owner in that trade says whether they would use it and what is missing (`references/who.md`, part 7).
 
 The proof needs 8 in everything, the finished website and its main object 9 (a copy is measured against the reference's own score). Below that, or "looks like a toy": fix it and judge again. Change the way, not only the values, after three rounds without progress. Still short? Say so plainly, with the score. Never raise the number instead of the work.
 
@@ -149,9 +154,10 @@ Read `references/prompt-structure.md` and follow its order. Plain, short sentenc
 
 - every file the prompt mentions exists, and no picture is empty
 - every number was measured or is marked as a suggestion; every budget was met by the proof, or the prompt says it wasn't
+- `WHO.md` names one buyer, every number in it has a source or is called a guess, and the first view says what is offered, to whom and what to press
 - each expensive thing is in the prompt with values, every fingerprint has its replacement, no material of the reference is banned
 - the marks of the chosen way are met, or the prompt says which aren't
-- a copy skips the checks on idea, colours from the subject, touch set and variety
+- a copy skips the checks on buyer (unless it has one), idea, colours from the subject, touch set and variety
 - every scene has a scene sheet, every scroll scene a scroll sheet, every file to be made has size, weight, maker, rights and a "good when"
 - the colours come from the subject, `colour.mjs` gives no unexplained warning, and the plan says what each place on the page wears
 - the set from `touch.md` is in the plan with its code, a line for phones and one for reduced motion; the scroll bar isn't the browser's own; the sound is natural and off at first, or there is none; no music anywhere
@@ -163,4 +169,4 @@ Read `references/prompt-structure.md` and follow its order. Plain, short sentenc
 - no graphics code from the reference and nothing from Scrolltide's `library/` or GetLayers' prompts is in the study
 - read it once as the builder: could you start without asking what something means?
 
-Add one line to the log. Reply with the link to the prompt, the proof's picture, how the reference is really built in three sentences, its main faults, the judge's scores, and what you couldn't check. Warn if screenshots show private details. Say plainly that only the proof has been built.
+Add one line to the log. Reply with the link to the prompt, the proof's picture, who it is for and why in two sentences, how the reference is really built in three sentences, its main faults, the judge's scores, and what you couldn't check. Warn if screenshots show private details. Say plainly that only the proof has been built.

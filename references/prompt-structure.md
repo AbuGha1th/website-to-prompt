@@ -2,11 +2,11 @@
 
 Sections in this order. Leave out one that doesn't apply, and never leave a heading empty. Sections 6 to 11 carry the website, so give them the most room.
 
-1. **Title and source.** What to build in one line, **the way** (copy, same way or better, and what that means here), the reference address, the date studied, that **the level of craft, the materials and the kind of motion follow the reference**, which fingerprints were replaced (in a copy: what was drawn anew), and that brand, words, people, pictures and numbers are the user's own.
+1. **Title and source.** What to build **and for whom** in one line ("a website for machine shops that work from drawings"), **the way** (copy, same way or better, and what that means here), the reference address, the date studied, that **the level of craft, the materials and the kind of motion follow the reference**, which fingerprints were replaced (in a copy: what was drawn anew), and that brand, words, people, pictures and numbers are the user's own.
 2. **What is in this folder.** `screens/`, `xray/`, `proof/`: what each shows, what the pictures get wrong, how to start the proof.
 3. **Before you build.** The opening block below, then: read the project first. Up to five questions in one message, each with a suggested answer, the first being which pages. A short plan, then wait for yes. What not to copy, named one by one. Never invent proof.
 4. **How the skills work.** The rules below.
-5. **The idea in one paragraph.** What the page feels like and what one thing it asks for.
+5. **Who it is for, then the idea.** From `WHO.md`: the owner, their visitor and the moment they arrive, the one job of the website, what must be on it, what the owner swaps. Then in one paragraph what the page feels like, what the big moment proves to that visitor, and what one thing it asks for.
 6. **What makes it look expensive.** The 5 to 8 things, each with its screenshot and values. Then the choices: layout, medium, colours, fonts, big moment, the touch set (background, page change, buttons, links, cursor or trail, scroll bar, sound or none) from `touch.md`. The direction sheet from `studio.md`: fixed, free, loud, quiet, rhythm. The two other first views from stage 3, in three lines each (a copy has none).
 7. **How the reference is really built.** Half a page from the x-ray and the effect cards: what was made beforehand, how a picture is put together, what drives what, where it is weak. So the builder knows what to aim at.
 8. **The scenes.** Order with one line each, then a full scene sheet per scene, with its scroll sheet (`scroll-scenes.md`) if the scroll drives it. The finish values for the whole website.
