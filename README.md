@@ -1,6 +1,8 @@
 # website-to-prompt
 
-A Claude Code skill. Give it a website address. It takes the site apart the way a full-stack developer would, proves the hardest part of a new one, and writes a complete build plan, in one of three ways.
+A Claude Code skill. Give it a website address. It takes the site apart the way a full-stack developer would, proves the hardest part of a new one, and writes a complete build plan, in one of three ways. It knows 103 other skills and names the right ones at the step where each one helps.
+
+Made by **[Last Detail](https://lastdetail.dev)**. See our websites at **[lastdetail.dev](https://lastdetail.dev)**.
 
 > analyse this website and make me a prompt based on it: example.com
 
@@ -53,7 +55,7 @@ Start a new session and type `/website-to-prompt` with an address, or just ask i
 
 ## Other skills
 
-The prompts call other people's skills by name, each at the step where it helps. `references/skills.md` lists them with what to take and what to leave. They aren't included here. Without them it still works: the missing ones are skipped and the description in the prompt is used instead.
+The prompts call other people's skills by name, each at the step where it helps. There are 103 of them, and one prompt uses only the few that fit. `references/skills.md` lists most of them with what to take and what to leave; the basic ones stand in the build table in `references/prompt-structure.md`. They aren't included here. Without them it still works: the missing ones are skipped and the description in the prompt is used instead.
 
 ## Fair use
 
@@ -61,4 +63,4 @@ It takes the level of craft, not the content. A close copy of somebody else's we
 
 ## License
 
-MIT
+[MIT](LICENSE), © 2026 [Last Detail](https://lastdetail.dev). Use it, change it and share it, for paid work too. Keep the copyright line in every copy you pass on. The other skills have their own licences.
