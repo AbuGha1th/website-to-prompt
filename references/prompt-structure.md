@@ -54,23 +54,27 @@ Fill this in for the website. Drop a row that doesn't apply (no form, no data st
 |---|---|---|---|---|
 | 0. Look | Run `proof/`, put it beside the reference's first view, name what carries both | none | none | The builder can say which parts of the proof stay |
 | 1. Skeleton | All pages with final order, words, links and still pictures | pages, content | `modern-web-guidance:modern-web-guidance` (built-in features first), `landing-page` (the visitor's doubts, where proof belongs; not its questions) and `design:ux-copy` (no invented reviews) | Complete and good-looking without scripts, 320 to 1920px |
-| 2. Colour, type, spacing | Fixed once | styles | `vectorlab-ux-skills:colour-palette`, `:typography`, `:spacing`: the method, values are here (not for a copy) | The colours still work in grey, no neon over large areas. Text side by side stands on the same lines, headlines on one line where they fit |
+| 2. Colour, type, spacing | Fixed once | styles | `vectorlab-ux-skills:colour-palette`, `:typography`, `:spacing`: the method, values are here. `impeccable` `layout` and `typeset`: reading order, few sizes (none of these for a copy) | The colours still work in grey, no neon over large areas. Text side by side stands on the same lines, headlines on one line where they fit |
 | 3. Big moment | Taken over from `proof/`, connected to the state | engine, state, tuning, first scene | from `skills.md` | Frame time on a real phone. **STOP 1: the user sees it moving** |
 | 4. Media | Every file of the media list made, compressed, noted | media | values from section 9 | Weights. **Before anything that costs credits: price and yes. Before any Blender scene: yes** |
 | 5. Other scenes | One at a time, never two half finished | one module each | from `skills.md` | Forwards, backwards, fast scroll, resize. Each beside its scene sheet |
-| 6. Interface | The precise pieces between the scenes, buttons, menu, cursor, scroll bar, sound switch | components | `emil-design-eng`, `choreograph`, `gestures` if something is dragged | Every state is there, by keyboard too. Every line of the parts list is ticked |
+| 6. Interface | The precise pieces between the scenes, buttons, menu, cursor, scroll bar, sound switch | components | `emil-design-eng`, `choreograph`, `gestures` if something is dragged; `impeccable` `clarify` for labels and errors (not for a copy) | Every state is there, by keyboard too. Every line of the parts list is ticked |
 | 7. Hand-overs | Scene to scene, page to page, open and close | engine, styles | `modern-web-guidance:modern-web-guidance` for view transitions | Never a hard jump; back button and focus work |
 | 8. Data | Forms, storage, message, editing | server, content | `vectorlab-ux-skills:forms` | A test entry arrives, a wrong one doesn't, many quick ones are stopped, nothing typed is lost |
-| 9. Phone | Its own camera, pictures and order | all | `mobile-native`, `vectorlab-ux-skills:viewports` | Real phone, thumb reach, no hover needed |
-| 10. Break it | No graphics, reduced motion, slow line, long names, ten minutes open | all | `break-ui`, `fix-layout-shift`, `optimize-web-animations` | List of faults is empty |
-| 11. Check | Access, sameness, originality, budgets | checks | `design:accessibility-review`, `audit-ai-design-slop`, `audit-reference-originality` (not for a copy) | Every section as rich as the reference; same way and better: and not a copy |
-| 12. Judge | A fresh agent scores the sections beside the reference | none | `workflow-score-to-target` | 9 or more, no known fault, and the marks of the chosen way (`ways.md`). **STOP 2: the user** |
-| 13. Go live | Preview address, checks again | config | none | **STOP 3: the user's yes for the real address** |
+| 9. Phone | Its own camera, pictures and order | all | `mobile-native`, `vectorlab-ux-skills:viewports`, `impeccable` `adapt` (not for a copy) | Real phone, thumb reach, no hover needed |
+| 10. Break it | No graphics, reduced motion, slow line, long names, ten minutes open | all | `break-ui`, `impeccable` `harden`, `fix-layout-shift`, `optimize-web-animations` | List of faults is empty |
+| 11. Check | Access, sameness, originality, budgets | checks | `impeccable` `audit` with `detect` and `measure align`, `design:accessibility-review`, `audit-ai-design-slop`, `audit-reference-originality` (not for a copy) | No unexplained finding, desktop and phone. Every section as rich as the reference; same way and better: and not a copy |
+| 12. Judge | Repair the heavy faults, then a fresh agent scores the sections beside the reference | none | `impeccable` `critique` first (not for a copy), then `workflow-score-to-target` | 9 or more, no known fault, and the marks of the chosen way (`ways.md`). **STOP 2: the user** |
+| 13. Last polish | After the user's corrections: count every size, space, edge, shadow and grey on all pages, bring them down to the plan's own. Nothing new | styles, all pages | `impeccable` `polish` (not for a copy) | The count is no longer than the plan's tables. Same look beside the pictures of step 12, steps 10 and 11 passed again |
+| 14. Go live | Preview address, checks again | config | none | **STOP 3: the user's yes for the real address** |
 
 ## Always in "Finished when"
 
 - Right at 320, 390, 768, 1024, 1440 and 1920px, with no sideways scroll
 - Works by keyboard with a clear focus ring; text contrast 4.5:1 or better
+- One set of sizes, spaces, edges and shadows on all pages, counted after the last correction; `measure align` has no unexplained finding
+- The menu is readable over every kind of section, and a form still works after going back and forward
+- Short sentences stay on one line; where they can't, the break is chosen
 - Complete with reduced motion, without WebGL and without JavaScript
 - First view within 2.5 seconds on a phone connection, nothing jumps, no console errors
 - Every gate was passed, and `checks/` can repeat what a script can check

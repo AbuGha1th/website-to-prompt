@@ -104,7 +104,7 @@ Never ban a material the reference uses. One loud moment at a time, not empty sc
 - **Choose the medium by what it must do:** real film and photos first, or drawn live in the browser. Usually a mixture. Never "all in a shader" out of habit.
 - **Blender is the last resort.** One small change means rendering every picture again. Use it only when nothing else can show the main object, and **only after the user says yes**: say why the other ways fail, what has to be rendered and how long that takes. Without a yes, choose another medium or another main object. This also goes for the proof.
 
-**3c. Three first views.** Sketch three that differ in **camera, layout and medium**, not only in colour. Headline left, object right, menu on top may be one of them at most. Take the two strongest through **the fullest section and a phone** as well (`references/studio.md`, part 1). Choose only then, say why, fill in the direction sheet, and keep the other two in the prompt as short alternatives.
+**3c. Three first views.** Sketch three that differ in **camera, layout and medium**, not only in colour. Headline left, object right, menu on top may be one of them at most. Take the two strongest through **the fullest section and a phone** as well (`references/studio.md`, part 1). Choose only then, say why, fill in the direction sheet, and keep the other two in the prompt as short alternatives. Before the values are fixed, go through the chosen one with `impeccable` (`layout`, then `typeset`): what is read first, what belongs together, which sizes are one too many.
 
 **3d. The system.** Read part 3 of `references/engineering.md`: page and data, scene engine, state, loading order, forms, editing, security, going live, budgets. **Only what this website needs.** A page without a form gets no database.
 
@@ -128,13 +128,17 @@ A plan can read well and still build a flat page. Ask: **which part is most like
 Then test it:
 
 1. `capture.mjs … --stops 0,25,50,75,100` on desktop and phone: no clipped letters, covered words, empty places or sideways scroll. Text side by side stands on the same lines.
+   **Measured:** `impeccable measure align` and `impeccable detect` on the running proof, desktop and phone. Every finding is fixed or explained.
 2. `xray.mjs` on the proof itself, desktop and phone: within the budgets you wrote.
    **Movement:** `motion.mjs` on desktop and phone, then look at its film (`references/motion.md`, part 5). Stills hide shaking.
-3. **A judge who hasn't seen the work.** Start a fresh agent with the proof's pictures, the reference's first view and two live pictures of benchmarks, without saying which is ours. The question and the scale are in `references/engineering.md`, part 5.
+3. **A judge who hasn't seen the work.** First let `impeccable` `critique` find what is weak, and repair it, so the judge isn't spent on small things. Then start a fresh agent with the proof's pictures, the reference's first view and two live pictures of benchmarks, without saying which is ours. The question and the scale are in `references/engineering.md`, part 5.
    **Colour:** `colour.mjs` on the first view, the fullest section and the phone. Every warning is fixed or explained.
 4. **Beside the reference:** `beside.mjs`, for a copy as the main test, otherwise for length, rhythm and type (`references/ways.md`).
 5. **Interfere with it:** the list at the end of `references/studio.md`.
 6. **Two strangers,** from the pictures alone: a visitor says what is sold, to whom and what to press; an owner in that trade says whether they would use it and what is missing (`references/who.md`, part 7).
+7. **Last of all `impeccable` `polish`,** once the judge is content: it evens out, it never redesigns. Then points 1 and 2 again.
+
+How `impeccable` is started, and what it must leave alone: `references/skills.md`, "One helper that comes back".
 
 The proof needs 8 in everything, the finished website and its main object 9 (a copy is measured against the reference's own score). Below that, or "looks like a toy": fix it and judge again. Change the way, not only the values, after three rounds without progress. Still short? Say so plainly, with the score. Never raise the number instead of the work.
 
@@ -164,7 +168,7 @@ Read `references/prompt-structure.md` and follow its order. Plain, short sentenc
 - the movement test passed, and the plan names how the words arrive and the one light effect
 - every movement stands in the motion sheet with what happens when it is interrupted; every heading passed the swap test
 - the way of the data is complete: from field to storage to the person who reads it, or there is no form
-- every named skill is installed under exactly that name
+- every named skill is installed under exactly that name, and `impeccable` stands at each of its steps with what to take (not all of them for a copy)
 - the plan needs no Blender, or the user said yes to it and the plan says for what
 - no graphics code from the reference and nothing from Scrolltide's `library/` or GetLayers' prompts is in the study
 - read it once as the builder: could you start without asking what something means?

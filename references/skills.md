@@ -25,6 +25,28 @@ Other people's skills, sorted by need. Opened in stage 3, used in the prompt at 
 
 A copy never runs `audit-reference-originality` or `vectorlab-ux-skills:typography` (its smallest sizes and line heights would overrule the reference), `emil-design-eng` must not change times that were measured on the reference, and `audit-ai-design-slop` takes nothing away from it.
 
+## One helper that comes back: `impeccable`
+
+The others solve one thing once. This one looks after the whole and returns at several steps, each time with **one** of its commands. Write it into the prompt like that, never as "use impeccable".
+
+| Where | Command | Take | Leave |
+|---|---|---|---|
+| Stage 3, and build step 2 | `layout`, `typeset` | What is read first, what belongs together, one short row of sizes | Its choice of fonts. The values of the plan stay |
+| Step 6, interface | `craft-floor.md`, `clarify` | Every state of every control; labels and errors that say what to do | Changing facts, prices or the voice |
+| Step 9, phone | `adapt` | What is put in another order, what goes, what the thumb reaches | Making the big moment smaller only because it is a phone |
+| Step 10, break it | `harden` | Long names, no connection, pressed twice, back and forward in a form | Languages the website doesn't have |
+| Step 11, check | `audit`, `detect`, `measure align` | The list of faults with file and line | Its marks: they are not our marks |
+| Stage 4, and step 12 before the judge | `critique` | Faults by weight, P0 and P1 first | The score, the questions at the end |
+| Stage 4, and step 13 after the user's corrections | `polish` | **One set** of sizes, spaces, edges, shadows and greys for all pages | Every new idea |
+
+**Copy:** only `harden`, `audit`, `detect` and `measure align`. Nothing that changes a look measured on the reference.
+
+**How to start it.** `impeccable polish <address or file>`; the two tools are in its folder: `scripts/impeccable measure align <address>` and `scripts/impeccable detect --json <address> --viewport 390x844`. Say with it: "The brief is this plan. No interview, no PRODUCT.md or DESIGN.md, no new look. Scenes, light and depth stay." For `critique` add "delegated read-only run, skip the questions".
+
+**Why `polish` stands after the corrections:** ten small wishes, each done well, leave ten sizes of title, five shadows and three left edges behind. Nobody sees which one is wrong, only that the website "feels a bit off". So count them on the finished pages first, with every value and where it stands, and bring them down to the plan's own few. Then look at three places that are always forgotten: the menu over every kind of section, the form after going back a step, and short sentences that break badly (put the second sentence or the link on a line of its own, on purpose).
+
+A clean measurement proves no beauty. It only leaves the judge free to look at what matters.
+
 ## Taking apart, designing, writing (stages 1 to 5)
 
 | Need | Skill | Take | Leave |
@@ -126,14 +148,13 @@ First look in `effects/` (`touch.md`): its glass button, links and cursors need 
 
 **If the project is built with Tailwind** (and only then): `tailwindcss`. Look up the version first, its setup is the one of version 3. Take how classes are kept in order, and that names put together in code go missing in the finished build. Leave its indigo and grey. The plan's colours, sizes and spacing go into the theme first, so nobody reaches for the ready-made ones. For a new website plain CSS with variables is enough.
 
-## Finishing (steps 9 to 13)
+## Finishing (steps 9 to 14)
 
 The build table names the ones nearly every website needs. More, when there is a reason:
 
 | Need | Skill | Take | Leave |
 |---|---|---|---|
 | Movement that stutters or can't be interrupted | `improve-animations` | "interrupt" and "performance" | "remove" |
-| Last hardening | `impeccable` | `harden` and `polish` | Its interview, its files, its taste |
 | Flows with a form or shop | `replica-test` | Numbered cases: goes well, edge, goes wrong. Made from the parts list | Its app folders |
 | Names left over from the reference | `replica-brand` | `sweep.py` over the finished files | Name finding |
 | Texts of errors, buttons, empty places | `vectorlab-ux-skills:errors`, `:verbs`, `:labels` | The rules | |
